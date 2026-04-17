@@ -1,0 +1,26 @@
+fund_id,name,type,category,risk_level,expense_ratio,return_1y,return_3y,return_5y,sector_focus,region,dividend_yield,esg_score,style,description,aum_usd_mn,inception_year
+FND001,Apex Core Bond Fund,Mutual Fund,Bond,Low,0.45,4.2,3.6,3.9,Multi-Sector,US,2.8,62,income,"Investment grade bonds with a focus on capital preservation and steady income.",1850,2011
+FND002,Orion Short Duration Bond ETF,ETF,Bond,Low,0.20,3.1,2.7,2.9,Government,US,1.9,58,index,"Short duration treasuries designed for low volatility and liquidity.",920,2017
+FND003,Northstar Retirement Income Fund,Mutual Fund,Balanced,Low,0.62,6.1,5.4,5.6,Multi-Asset,US,3.4,70,balanced,"Income-focused allocation with dividends and bonds for conservative retirees.",1320,2009
+FND004,Harbor ESG Allocation Fund,Mutual Fund,Balanced,Medium,0.55,7.8,6.9,7.1,ESG,Global,2.1,86,balanced,"ESG-screened global stocks and bonds for long-term stability.",780,2014
+FND005,Vector Global Equity Fund,Mutual Fund,Equity,High,0.78,14.5,9.8,10.6,Multi-Sector,Global,1.1,64,growth,"Actively managed global equity portfolio targeting long-term growth.",2100,2006
+FND006,Helios Technology Growth ETF,ETF,Equity,High,0.42,22.3,15.1,17.8,Technology,US,0.4,55,growth,"Large-cap technology and software leaders with high growth potential.",5400,2013
+FND007,Pioneer Value Dividend Fund,Mutual Fund,Equity,Medium,0.60,10.2,8.1,8.7,Dividend,US,2.9,59,value,"Dividend-paying value stocks with a focus on cash flow and stability.",1960,2008
+FND008,Summit Small Cap Opportunities,Mutual Fund,Equity,High,0.85,16.8,11.2,12.0,Small Cap,US,0.6,48,growth,"Small-cap innovators targeting outsized long-term returns.",980,2012
+FND009,Atlas Emerging Markets ETF,ETF,Equity,High,0.55,12.7,7.4,8.2,Emerging Markets,Emerging,1.3,50,growth,"Diversified emerging markets exposure across Asia and Latin America.",2250,2010
+FND010,Riverstone Municipal Bond Fund,Mutual Fund,Bond,Low,0.50,3.8,3.4,3.5,Municipal,US,2.2,66,income,"Tax-advantaged municipal bonds for low-risk income.",1100,2004
+FND011,Nimbus Infrastructure Equity,Mutual Fund,Equity,Medium,0.72,11.4,9.2,9.7,Infrastructure,Global,1.7,61,blend,"Global infrastructure companies with stable cash flows.",1450,2015
+FND012,Evergreen Healthcare Innovators ETF,ETF,Equity,Medium,0.38,13.6,10.4,11.1,Healthcare,US,0.8,63,growth,"Healthcare and biotech innovators with defensive characteristics.",3100,2016
+FND013,Blue Harbor Balanced Index,Mutual Fund,Balanced,Low,0.25,7.0,5.9,6.2,Multi-Asset,US,2.4,65,index,"Low-cost index-based balanced allocation for steady growth.",4100,2011
+FND014,Granite Quality Factor ETF,ETF,Equity,Medium,0.30,12.1,9.6,10.0,Quality Factor,US,1.4,60,factor,"Rules-based quality factor strategy emphasizing profitability and stability.",2700,2018
+FND015,Silverline Real Estate Income,Mutual Fund,Equity,Medium,0.70,9.2,7.3,7.9,Real Estate,US,3.8,52,income,"REIT-focused fund providing income and inflation protection.",1650,2007
+FND016,Quanta AI Innovation ETF,ETF,Equity,High,0.48,25.4,18.9,19.5,Technology,Global,0.2,57,growth,"AI and automation leaders across software, semiconductors, and cloud.",4200,2019
+FND017,Terra Sustainable Leaders,Mutual Fund,Equity,Medium,0.68,10.9,8.7,9.3,ESG,Global,1.5,88,blend,"Sustainability-focused equities with strong governance screens.",980,2012
+FND018,Clearwater Dividend Aristocrats ETF,ETF,Equity,Medium,0.33,9.8,8.4,8.9,Dividend,US,2.7,67,value,"Long-tenured dividend growers with resilient earnings.",3600,2014
+FND019,Beacon Inflation Protected Bond,Mutual Fund,Bond,Low,0.40,4.6,3.9,4.1,Inflation Protected,US,2.0,60,income,"Treasury inflation-protected securities for real return stability.",1300,2009
+FND020,Mariner Commodity Strategy Fund,Mutual Fund,Alternative,High,0.95,8.7,6.2,6.8,Commodities,Global,0.0,45,alternative,"Active commodity futures strategy for diversification and inflation hedge.",620,2016
+FND021,Aurora Low Volatility Equity ETF,ETF,Equity,Low,0.25,8.4,7.1,7.5,Low Volatility,US,1.9,64,blend,"Low-volatility stocks with defensive sector tilts.",3900,2017
+FND022,Everest Strategic Allocation,Mutual Fund,Balanced,Medium,0.58,8.9,7.0,7.4,Multi-Asset,Global,2.0,62,balanced,"Dynamic allocation across stocks, bonds, and alternatives.",2050,2010
+FND023,Redwood Growth Opportunities,Mutual Fund,Equity,High,0.80,18.2,13.5,14.1,Multi-Sector,US,0.5,54,growth,"High-conviction growth portfolio emphasizing innovation and scale.",1420,2005
+FND024,Solstice Global Bond ETF,ETF,Bond,Low,0.22,4.0,3.5,3.7,Global Bonds,Global,2.4,59,index,"Broad global bond exposure with currency hedging.",2800,2018
+FND025,Keystone US Value ETF,ETF,Equity,Medium,0.28,10.5,8.9,9.1,Value,US,2.6,58,value,"Large-cap value stocks with attractive valuations.",3300,2012

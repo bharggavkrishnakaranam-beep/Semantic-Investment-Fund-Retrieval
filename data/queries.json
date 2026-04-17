@@ -1,0 +1,26 @@
+[
+  {
+    "query": "low-risk retirement income fund",
+    "relevant_fund_ids": ["FND003", "FND001", "FND010", "FND013"]
+  },
+  {
+    "query": "technology focused high growth etf",
+    "relevant_fund_ids": ["FND006", "FND016"]
+  },
+  {
+    "query": "dividend value stocks with steady income",
+    "relevant_fund_ids": ["FND007", "FND018", "FND025"]
+  },
+  {
+    "query": "esg balanced global allocation",
+    "relevant_fund_ids": ["FND004", "FND017"]
+  },
+  {
+    "query": "inflation protected bond fund",
+    "relevant_fund_ids": ["FND019"]
+  },
+  {
+    "query": "emerging markets equity etf",
+    "relevant_fund_ids": ["FND009"]
+  }
+]

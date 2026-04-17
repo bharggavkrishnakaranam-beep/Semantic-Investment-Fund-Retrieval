@@ -1,0 +1,171 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+
+\title{Semantic Investment Fund Retrieval Using NLP and Embedding-Based Ranking}
+
+\author{%
+\IEEEauthorblockN{K Bhargav Krishna}
+\IEEEauthorblockA{Department or Organization\\
+City, Country\\
+Email: your.email@example.com}
+\and
+\IEEEauthorblockN{VN Vishnu Preetham}
+\IEEEauthorblockA{Department or Organization\\
+City, Country\\
+Email: your.email@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The rapid growth of mutual funds and exchange-traded funds (ETFs) has made intent-driven discovery difficult when platforms rely on rigid filters and keyword matching. This project implements a semantic investment fund retrieval system that interprets natural language queries, represents funds with mixed structured and textual features, and ranks results using a hybrid of semantic similarity and financial signals (risk, performance, cost, and income). A reproducible pipeline is delivered with a command-line interface (CLI), evaluation script, and a user-facing Streamlit application. The system supports a TF-IDF baseline and an optional Sentence-BERT embedding model, allowing both classical and dense retrieval workflows. This report documents the architecture, data model, ranking strategy, evaluation methodology, and user experience, and provides guidance for extending the system to production-grade data pipelines.
+\end{abstract}
+
+\begin{IEEEkeywords}
+semantic search, information retrieval, mutual funds, ETFs, NLP, embeddings, ranking, Streamlit
+\end{IEEEkeywords}
+
+\section{Introduction}
+Investors frequently express intent in natural language, for example ``low-risk retirement income fund'' or ``technology-focused high-growth ETF.'' Traditional search interfaces force these users to manually combine filters for risk, return, or category, which often fails to capture the semantic meaning of their goals. This project addresses that gap by treating each fund as a document that combines structured financial attributes with textual descriptions. A semantic retrieval layer produces candidate funds based on embedding similarity, and a hybrid scoring model re-ranks them to align with investor intent.
+
+\section{Problem Statement}
+Existing fund search tools are dominated by filtering and keyword matching. These approaches do not adequately handle:
+\begin{itemize}
+    \item Intent-driven queries that imply risk tolerance or goals.
+    \item Semantic similarity between conceptually related funds.
+    \item Balanced ranking across cost, risk, and performance factors.
+\end{itemize}
+The system must accept free-form queries, retrieve relevant funds, and provide explainable results.
+
+\section{System Overview}
+Figure~\ref{fig:architecture} summarizes the pipeline. The system is implemented in Python and organized into modular components:
+\begin{itemize}
+    \item Data ingestion and normalization.
+    \item Document construction (structured + unstructured fields).
+    \item Embedding generation (TF-IDF baseline or Sentence-BERT).
+    \item Vector indexing and similarity search.
+    \item Hybrid ranking with financial signals.
+    \item Evaluation metrics and a Streamlit UI.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.92\linewidth}{
+\centering
+\vspace{4mm}
+Data Ingestion $\rightarrow$ Preprocessing $\rightarrow$ Embeddings $\rightarrow$ Vector Search $\rightarrow$ Hybrid Ranking $\rightarrow$ UI
+\vspace{4mm}
+}}
+\caption{High-level architecture of the semantic fund retrieval system.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Data Model}
+Each fund is represented by a combination of structured attributes and descriptive text. Table~\ref{tab:schema} lists the core fields used in the current dataset. The included dataset is synthetic and intended as a reproducible scaffold; real data can be substituted with the same schema.
+
+\begin{table}[t]
+\caption{Fund Dataset Schema (Excerpt)}
+\label{tab:schema}
+\centering
+\begin{tabular}{ll}
+\toprule
+Field & Description \\
+\midrule
+fund\_id & Unique identifier \\
+name & Fund name \\
+category & Fund category (equity, bond, etc.) \\
+risk\_level & Low/Medium/High \\
+expense\_ratio & Management cost (\%) \\
+return\_1y/3y/5y & Performance metrics (\%) \\
+sector\_focus & Sector or theme \\
+region & Geographic exposure \\
+description & Short fund summary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preprocessing and Document Construction}
+All textual fields are normalized via lowercasing, punctuation removal, and whitespace normalization. Each fund is converted into a document string that concatenates name, category, risk level, sector focus, region, and a descriptive paragraph. Numerical attributes are appended in a readable phrase form (e.g., ``expense ratio 0.45\%''), enabling the embedding model to capture key financial signals.
+
+\section{Embedding and Retrieval}
+Two embedding modes are supported:
+\begin{itemize}
+    \item \textbf{TF-IDF baseline:} A sparse vector representation using unigram and bigram features.
+    \item \textbf{Sentence-BERT:} Dense sentence embeddings (optional) for semantic similarity.
+\end{itemize}
+Similarity is computed using cosine similarity:
+\begin{equation}
+\text{sim}(q, d) = \frac{q \cdot d}{\|q\|\|d\|}
+\end{equation}
+The top-$k$ most similar funds are retrieved as candidates for re-ranking.
+
+\section{Hybrid Ranking Model}
+To align results with user intent, candidates are re-ranked using a weighted combination of semantic similarity and financial signals:
+\begin{equation}
+S = w_s s + w_r r + w_p p + w_c c + w_i i + w_e e
+\end{equation}
+where:
+\begin{itemize}
+    \item $s$: semantic similarity score
+    \item $r$: risk match score
+    \item $p$: performance score (1y/3y/5y based on inferred horizon)
+    \item $c$: cost score (lower expense ratio is better)
+    \item $i$: income score (dividend yield)
+    \item $e$: ESG score (optional)
+\end{itemize}
+Weights are adjusted dynamically based on detected intent (e.g., ``income'' raises $w_i$).
+
+\section{User Interface}
+A Streamlit-based application provides a clean interface for natural language search. The UI includes:
+\begin{itemize}
+    \item Centered search box and primary action button.
+    \item Advanced settings for model selection and top-$k$.
+    \item Result table with explanations of why funds were recommended.
+    \item Downloadable CSV output for further analysis.
+\end{itemize}
+
+\section{Evaluation Methodology}
+A labeled query set (qrels) is used to evaluate ranking quality. Standard information retrieval metrics are implemented:
+\begin{itemize}
+    \item Precision@K
+    \item Recall@K
+    \item Mean Average Precision (MAP)
+    \item Normalized Discounted Cumulative Gain (NDCG)
+\end{itemize}
+The evaluation is reproducible using the CLI:
+\begin{verbatim}
+python -m semantic_fund_retrieval evaluate --top-k 5
+\end{verbatim}
+
+\section{Results and Discussion}
+On the provided synthetic dataset (25 funds, 6 labeled queries), the system retrieves semantically aligned results and provides interpretable ranking explanations. The TF-IDF baseline offers strong lexical matching, while the Sentence-BERT option (when enabled) improves semantic matches for paraphrased or intent-heavy queries. A hybrid ranking strategy reduces cases where a high-similarity fund is misaligned with risk or cost preferences.
+
+\section{Limitations}
+\begin{itemize}
+    \item The included dataset is synthetic and limited in scale.
+    \item Financial attributes are static and do not reflect live market data.
+    \item Risk and intent detection uses simple heuristic rules.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+    \item Integrate real-time fund data sources and ESG feeds.
+    \item Replace heuristic intent detection with supervised query classification.
+    \item Add persistent vector indexing (FAISS) for large-scale deployment.
+    \item Expand explainability with per-feature contribution breakdowns.
+\end{itemize}
+
+\section{Conclusion}
+This project demonstrates a complete semantic search pipeline tailored to investment fund discovery. By combining NLP embeddings with financial signal re-ranking, the system provides more relevant and explainable results than traditional filter-based search. The delivered implementation provides a robust research scaffold that can be extended to production-grade financial platforms.
+
+\begin{thebibliography}{00}
+\bibitem{manning2008} C. D. Manning, P. Raghavan, and H. Sch\"utze, \textit{Introduction to Information Retrieval}. Cambridge University Press, 2008.
+\bibitem{reimers2019} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' in \textit{Proc. EMNLP-IJCNLP}, 2019.
+\bibitem{johnson2017} J. Johnson, M. Douze, and H. J\'egou, ``Billion-scale similarity search with GPUs,'' in \textit{Proc. IEEE BigData}, 2017.
+\bibitem{jarvelin2002} K. J\"arvelin and J. Kek\"al\"ainen, ``Cumulated gain-based evaluation of IR techniques,'' \textit{ACM TOIS}, vol. 20, no. 4, pp. 422--446, 2002.
+\end{thebibliography}
+
+\end{document}
